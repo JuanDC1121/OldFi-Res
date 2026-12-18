@@ -1,0 +1,7 @@
+<Project>
+  <!-- Los binarios publicados no deben llevar rutas del equipo donde se compilan. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <PathMap>$(MSBuildThisFileDirectory)=/oldfi-res/</PathMap>
+  </PropertyGroup>
+</Project>

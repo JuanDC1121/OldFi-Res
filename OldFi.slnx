@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OldFi.Core/OldFi.Core.csproj" />
+    <Project Path="src/OldFi/OldFi.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OldFi.Tests/OldFi.Tests.csproj" />
+  </Folder>
+</Solution>

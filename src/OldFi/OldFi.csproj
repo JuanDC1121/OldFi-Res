@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>OldFi-Res</AssemblyName>
+    <RootNamespace>OldFi</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>OldFi-Res</Product>
+    <AssemblyTitle>OldFi-Res</AssemblyTitle>
+    <Description>Reproductor de música en alta fidelidad</Description>
+    <ApplicationIcon>OldFi.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>es</SatelliteResourceLanguages>
+    <!-- ThemeMode (tema Fluent de WPF) sigue marcado como experimental. -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="OldFi.ico" />
+    <ProjectReference Include="..\OldFi.Core\OldFi.Core.csproj" />
+  </ItemGroup>
+</Project>

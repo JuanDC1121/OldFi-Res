@@ -1,0 +1,317 @@
+<Application x:Class="OldFi.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ThemeMode="Dark">
+    <Application.Resources>
+        <ResourceDictionary>
+            <SolidColorBrush x:Key="Bg" Color="#0C0B0A" />
+            <SolidColorBrush x:Key="Surface" Color="#141210" />
+            <SolidColorBrush x:Key="Card" Color="#1D1A16" />
+            <SolidColorBrush x:Key="Hover" Color="#26221C" />
+            <SolidColorBrush x:Key="Line" Color="#2C2821" />
+            <SolidColorBrush x:Key="Accent" Color="#F2A33A" />
+            <SolidColorBrush x:Key="OnAccent" Color="#1C1204" />
+            <SolidColorBrush x:Key="Text1" Color="#F6F1E7" />
+            <SolidColorBrush x:Key="Text2" Color="#B5AC9C" />
+            <SolidColorBrush x:Key="Text3" Color="#8E8575" />
+            <SolidColorBrush x:Key="Good" Color="#7BC47F" />
+            <FontFamily x:Key="Icons">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+            <BooleanToVisibilityConverter x:Key="Show" />
+
+            <Style x:Key="IconButton" TargetType="ButtonBase">
+                <Setter Property="FontFamily" Value="{StaticResource Icons}" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="Width" Value="38" />
+                <Setter Property="Height" Value="38" />
+                <Setter Property="Foreground" Value="{DynamicResource Text2}" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ButtonBase">
+                            <Border x:Name="B" Background="{TemplateBinding Background}" CornerRadius="19" BorderThickness="2" BorderBrush="Transparent">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="B" Property="Background" Value="{DynamicResource Hover}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource Text1}" />
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="B" Property="BorderBrush" Value="{DynamicResource Accent}" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value="0.4" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="PlayButton" TargetType="ButtonBase" BasedOn="{StaticResource IconButton}">
+                <Setter Property="Width" Value="46" />
+                <Setter Property="Height" Value="46" />
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="Foreground" Value="{DynamicResource OnAccent}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ButtonBase">
+                            <Border x:Name="B" Background="{DynamicResource Accent}" CornerRadius="23" BorderThickness="2" BorderBrush="Transparent">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="B" Property="Opacity" Value="0.88" />
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="B" Property="BorderBrush" Value="{DynamicResource Text1}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="PillButton" TargetType="ButtonBase">
+                <Setter Property="Foreground" Value="{DynamicResource Text1}" />
+                <Setter Property="Background" Value="{DynamicResource Card}" />
+                <Setter Property="Padding" Value="16,8" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ButtonBase">
+                            <Border x:Name="B" Background="{TemplateBinding Background}" CornerRadius="18" BorderThickness="1"
+                                    BorderBrush="{DynamicResource Line}" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="B" Property="Opacity" Value="0.85" />
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="B" Property="BorderBrush" Value="{DynamicResource Accent}" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value="0.4" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="LinkButton" TargetType="Button">
+                <Setter Property="Foreground" Value="{DynamicResource Text2}" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="B" Background="Transparent" CornerRadius="4" Padding="4,3">
+                                <ContentPresenter VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Foreground" Value="{DynamicResource Text1}" />
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="B" Property="Background" Value="{DynamicResource Hover}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Barra fina para posición, volumen y balance -->
+            <Style x:Key="ThinSlider" TargetType="Slider">
+                <Setter Property="IsMoveToPointEnabled" Value="True" />
+                <Setter Property="Height" Value="20" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Slider">
+                            <Grid Background="Transparent">
+                                <Border x:Name="Rail" Height="4" CornerRadius="2" Background="{DynamicResource Line}" VerticalAlignment="Center" />
+                                <Track x:Name="PART_Track">
+                                    <Track.DecreaseRepeatButton>
+                                        <RepeatButton x:Name="Fill" Command="Slider.DecreaseLarge" Focusable="False">
+                                            <RepeatButton.Template>
+                                                <ControlTemplate TargetType="RepeatButton">
+                                                    <Border Background="Transparent">
+                                                        <Border Height="4" CornerRadius="2" Background="{TemplateBinding Background}" VerticalAlignment="Center" Margin="0,0,-6,0" />
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </RepeatButton.Template>
+                                            <RepeatButton.Style>
+                                                <Style TargetType="RepeatButton">
+                                                    <Setter Property="Background" Value="{DynamicResource Accent}" />
+                                                    <Style.Triggers>
+                                                        <!-- El balance parte del centro: sin relleno desde la izquierda. -->
+                                                        <DataTrigger Binding="{Binding Minimum, RelativeSource={RelativeSource AncestorType=Slider}}" Value="-100">
+                                                            <Setter Property="Background" Value="Transparent" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </RepeatButton.Style>
+                                        </RepeatButton>
+                                    </Track.DecreaseRepeatButton>
+                                    <Track.Thumb>
+                                        <Thumb>
+                                            <Thumb.Template>
+                                                <ControlTemplate TargetType="Thumb">
+                                                    <Ellipse Width="13" Height="13" Fill="{DynamicResource Text1}" />
+                                                </ControlTemplate>
+                                            </Thumb.Template>
+                                        </Thumb>
+                                    </Track.Thumb>
+                                    <Track.IncreaseRepeatButton>
+                                        <RepeatButton Command="Slider.IncreaseLarge" Focusable="False">
+                                            <RepeatButton.Template>
+                                                <ControlTemplate TargetType="RepeatButton">
+                                                    <Border Background="Transparent" />
+                                                </ControlTemplate>
+                                            </RepeatButton.Template>
+                                        </RepeatButton>
+                                    </Track.IncreaseRepeatButton>
+                                </Track>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="Rail" Property="Background" Value="{DynamicResource Text3}" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value="0.4" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Banda del ecualizador -->
+            <Style x:Key="TallSlider" TargetType="Slider">
+                <Setter Property="Orientation" Value="Vertical" />
+                <Setter Property="IsMoveToPointEnabled" Value="True" />
+                <Setter Property="Height" Value="132" />
+                <Setter Property="Width" Value="24" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Slider">
+                            <Grid Background="Transparent">
+                                <Border x:Name="Rail" Width="4" CornerRadius="2" Background="{DynamicResource Line}" HorizontalAlignment="Center" />
+                                <Border Width="12" Height="2" Background="{DynamicResource Text3}" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                <Track x:Name="PART_Track">
+                                    <Track.DecreaseRepeatButton>
+                                        <RepeatButton Command="Slider.DecreaseLarge" Focusable="False" Opacity="0" />
+                                    </Track.DecreaseRepeatButton>
+                                    <Track.Thumb>
+                                        <Thumb>
+                                            <Thumb.Template>
+                                                <ControlTemplate TargetType="Thumb">
+                                                    <Ellipse Width="13" Height="13" Fill="{DynamicResource Accent}" />
+                                                </ControlTemplate>
+                                            </Thumb.Template>
+                                        </Thumb>
+                                    </Track.Thumb>
+                                    <Track.IncreaseRepeatButton>
+                                        <RepeatButton Command="Slider.IncreaseLarge" Focusable="False" Opacity="0" />
+                                    </Track.IncreaseRepeatButton>
+                                </Track>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="Rail" Property="Background" Value="{DynamicResource Text3}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="Segment" TargetType="RadioButton">
+                <Setter Property="Foreground" Value="{DynamicResource Text2}" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Border x:Name="B" Background="Transparent" BorderThickness="0,0,0,2" BorderBrush="{DynamicResource Line}" Padding="4,8">
+                                <ContentPresenter HorizontalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Foreground" Value="{DynamicResource Text1}" />
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="B" Property="BorderBrush" Value="{DynamicResource Accent}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource Text1}" />
+                                    <Setter Property="FontWeight" Value="SemiBold" />
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="B" Property="Background" Value="{DynamicResource Hover}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="PaneSplitter" TargetType="GridSplitter">
+                <Setter Property="Width" Value="8" />
+                <Setter Property="VerticalAlignment" Value="Stretch" />
+                <Setter Property="ResizeDirection" Value="Columns" />
+                <Setter Property="Cursor" Value="SizeWE" />
+                <Setter Property="ToolTip" Value="Arrastra para cambiar el ancho; doble clic para restaurarlo" />
+                <Setter Property="ToolTipService.InitialShowDelay" Value="900" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="GridSplitter">
+                            <Border Background="Transparent">
+                                <Border x:Name="Edge" Width="3" CornerRadius="1.5" HorizontalAlignment="{TemplateBinding HorizontalAlignment}" Background="Transparent" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Edge" Property="Background" Value="{DynamicResource Accent}" /></Trigger>
+                                <Trigger Property="IsDragging" Value="True"><Setter TargetName="Edge" Property="Background" Value="{DynamicResource Accent}" /></Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Edge" Property="Background" Value="{DynamicResource Accent}" /></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="CardBox" TargetType="Border">
+                <Setter Property="Background" Value="{DynamicResource Card}" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="Padding" Value="14,12" />
+                <Setter Property="Margin" Value="0,10,0,0" />
+            </Style>
+
+            <Style x:Key="RowItem" TargetType="ListBoxItem">
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ListBoxItem">
+                            <Border x:Name="B" Background="Transparent" CornerRadius="8" Padding="8,0" Margin="0,1" BorderThickness="1" BorderBrush="Transparent">
+                                <ContentPresenter />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="B" Property="Background" Value="{DynamicResource Card}" />
+                                </Trigger>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter TargetName="B" Property="Background" Value="{DynamicResource Hover}" />
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="B" Property="BorderBrush" Value="{DynamicResource Text3}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
